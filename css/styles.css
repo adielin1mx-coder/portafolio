@@ -1,0 +1,329 @@
+/* Portafolio · Tinta y sello — estilos (tokens en tokens.css) */
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--font-body);overflow-x:clip}
+img,svg{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:100;border-radius:8px}
+.skip:focus{left:8px}
+.brush{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+/* ---------- Navegación ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:16px;padding:10px clamp(12px,3vw,28px);
+  background:var(--paper);border-bottom:2px solid transparent;transition:border-color .3s}
+.nav.solid{border-bottom-color:var(--ink)}
+.nav .seal{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--red);color:var(--paper);border-radius:8px;font:400 1.35rem/1 var(--font-display);text-decoration:none;box-shadow:var(--shadow-hard-sm)}
+.nav ul{list-style:none;display:flex;gap:4px;padding:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li{flex:none}
+.nav ul a{display:block;white-space:nowrap;text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:var(--radius-pill)}
+.nav ul a:hover{background:var(--paper-2)}
+.nav ul a.on{background:var(--ink);color:var(--paper)}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;font:700 1rem var(--font-body);text-decoration:none;color:var(--ink);background:var(--white);
+  border:var(--stroke) solid var(--ink);border-radius:var(--radius-pill);box-shadow:var(--shadow-hard-sm);transition:transform .15s var(--ease-out),box-shadow .15s var(--ease-out)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hard)}
+.btn.red{background:var(--red);color:var(--paper)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- Hero (escena fijada mientras se pinta) ---------- */
+.hero{height:250vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.stage > svg{position:absolute;overflow:visible}
+.mt{left:0;bottom:0;width:100%;height:auto;will-change:transform}
+.enso{will-change:transform;width:min(56vh,44vw);right:6vw;top:50%;margin-top:calc(min(56vh,44vw) / -2)}
+.bamboo{left:1vw;bottom:0;height:92vh;width:auto;transform-origin:50% 100%;will-change:transform}
+.birds{left:34vw;top:14vh;width:min(18vw,200px);will-change:transform}
+.title{position:absolute;left:clamp(80px,15vw,230px);top:19vh;max-width:min(640px,82vw);z-index:5}
+.kicker{font-weight:700;letter-spacing:.2em;font-size:var(--fs-small);color:var(--red)}
+h1{font:400 clamp(2.8rem,7.5vw,6.2rem)/1.02 var(--font-name);margin:.15em 0 .25em}
+.role{font-size:clamp(1.05rem,1.8vw,1.25rem);border-left:6px solid var(--red);padding-left:14px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hanko{will-change:transform;position:absolute;z-index:6;left:calc(clamp(80px,15vw,230px) + min(560px,62vw));top:17vh;width:clamp(60px,7.5vw,92px)}
+.hint{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);z-index:6;font-weight:700;background:var(--paper);border:3px solid var(--ink);border-radius:var(--radius-pill);padding:6px 14px;box-shadow:var(--shadow-hard-sm)}
+.leaves path,.bird{transform-box:fill-box;transform-origin:center}
+
+/* ---------- Secciones ---------- */
+section.sec{padding:var(--section-y) 0;position:relative}
+.head{margin-bottom:6vh;position:relative}
+.head .k{font:400 clamp(4rem,9vw,7rem)/1 var(--font-display);color:var(--wash-1);position:absolute;right:0;top:-.2em;z-index:-1;user-select:none}
+h2{font:400 var(--fs-h2)/1.1 var(--font-display)}
+h2 em{font-style:normal;color:var(--red)}
+.head .under{width:min(380px,70%);height:20px;margin-top:6px}
+.head p{max-width:62ch;margin-top:12px;color:var(--ink-2)}
+h3{font:700 var(--fs-h3)/1.25 var(--font-body)}
+.card{background:var(--white);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-hard);padding:22px 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.chips li,.chip{font:700 .82rem var(--font-code);background:var(--white);border:3px solid var(--ink);border-radius:8px;padding:2px 10px;box-shadow:var(--shadow-hard-sm)}
+.band{background:var(--ink);color:var(--paper);overflow:hidden;padding:14px 0;border-block:var(--stroke) solid var(--ink)}
+.marquee{display:flex;gap:34px;white-space:nowrap;font:400 clamp(1.3rem,2.6vw,2rem) var(--font-name);width:max-content}
+.marquee span::after{content:"●";color:var(--red);margin-left:34px;font-size:.6em;vertical-align:middle}
+
+/* Sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about .lead{font-size:1.15rem}
+.about .lead + p{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fact{padding:16px 18px}
+.fact b{display:block;font:400 2rem/1.1 var(--font-display);color:var(--red)}
+.fact span{font-size:.92rem;color:var(--ink-2)}
+#sobre-mi .head .k{display:none}
+.plum{position:absolute;right:0;top:-2vh;width:min(36vw,380px);z-index:-1;overflow:visible}
+.blossom{transform-box:fill-box;transform-origin:center}
+
+/* Experiencia: pergamino */
+.tl{position:relative;padding-left:clamp(56px,8vw,96px)}
+.tl .line{position:absolute;left:clamp(18px,3vw,34px);top:0;height:100%;width:24px;overflow:visible}
+.job{position:relative;margin-bottom:7vh}
+.job .dot{position:absolute;left:calc(clamp(56px,8vw,96px) * -1 + clamp(18px,3vw,34px) - 8px);top:18px;width:40px;height:40px}
+.job .when{display:inline-block;font:700 .82rem var(--font-body);background:var(--ink);color:var(--paper);padding:2px 12px;border-radius:var(--radius-pill)}
+.job .tag{font-weight:700;font-size:.85rem;color:var(--red);margin-left:8px}
+.job h3{margin-top:10px}
+.job .sub{font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.job ul{padding-left:1.1em}
+.job li{margin:4px 0}
+.job.small .card{background:var(--paper-2);box-shadow:var(--shadow-hard-sm)}
+
+/* Proyectos */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.proj{grid-column:span 2;display:flex;flex-direction:column;position:relative}
+.proj.big{grid-column:span 4}
+.proj.wide{grid-column:span 3}
+.proj .num{position:absolute;right:16px;top:-18px;width:44px;height:44px;display:grid;place-items:center;background:var(--red);color:var(--paper);font:400 1.4rem/1 var(--font-display);border-radius:8px;border:3px solid var(--ink)}
+.proj .type{font-size:.85rem;font-weight:700;color:var(--red)}
+.proj h3{margin:4px 0 8px}
+.proj p{flex:1}
+.proj .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.proj .links a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.proj ul{padding-left:1.1em;flex:1}
+.proj li{margin:4px 0}
+.proj .chips{flex:none;padding:0}
+.proj .chips li{margin:0}
+
+/* Tecnologías: sellos */
+.seals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.seal-card{position:relative;padding-top:30px}
+.seal-card .stamp{position:absolute;left:20px;top:-26px;width:52px;height:52px;display:grid;place-items:center;background:var(--red);color:var(--paper);font:400 1.6rem/1 var(--font-display);border-radius:10px;border:3px solid var(--ink);box-shadow:var(--shadow-hard-sm)}
+.seal-card h3{font-size:1.2rem}
+
+/* Flujo */
+.step{display:grid;grid-template-columns:100px minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-bottom:8vh}
+.step .n{font:400 4.6rem/1 var(--font-display);text-align:center;position:relative}
+.step .n .st{position:absolute;right:-6px;bottom:-4px;width:34px;height:34px}
+.step .under{display:block;width:min(420px,70vw);height:20px;margin:.1em 0 .5em}
+.step .ev{font-size:.9rem;color:var(--ink-2);margin-top:8px}
+.note{font-size:.95rem;color:var(--ink-2);border-left:6px solid var(--red);padding-left:14px;max-width:70ch}
+
+/* Formación */
+.edu{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.edu .subjects{font-size:.95rem;color:var(--ink-2);margin-top:10px}
+.edu .score{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0}
+.edu .score b{font:400 2.2rem/1 var(--font-display);color:var(--red);display:block}
+.side{display:grid;gap:24px;align-content:start}
+
+/* Contacto */
+.contact{text-align:center;padding-bottom:18vh}
+.contact .sig{font:400 clamp(3.5rem,10vw,7.5rem)/1 var(--font-name)}
+.contact .sig-line{width:min(520px,80vw);height:28px;margin:6px auto 22px}
+.contact .list{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:24px 0}
+.contact .list .btn{font-size:.95rem}
+.contact .hanko-end{width:84px;margin:30px auto 0}
+footer{border-top:var(--stroke) solid var(--ink);padding:22px 0;font-size:.9rem;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:900px){
+  .about,.edu{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .proj,.proj.big,.proj.wide{grid-column:auto}
+  .plum{opacity:.35}
+}
+@media (max-width:700px){
+  .hero{height:200vh}
+  .title{left:20px;right:20px;top:15vh;max-width:none}
+  .hanko{left:auto;right:18px;top:10vh}
+  .bamboo{opacity:.25}
+  .enso{width:70vw;right:-14vw;top:auto;bottom:16vh;margin-top:0;opacity:.85}
+  .mt{height:34vh;width:100%}
+  .head .k{font-size:3.4rem}
+  .plum{width:60vw;opacity:.25}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .step{grid-template-columns:64px minmax(0,1fr)}
+  .step .n{font-size:3.2rem}
+  .nav .seal{display:none}
+  .nav ul{margin-left:0;flex:1 1 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero{height:100vh}
+  .btn{transition:none}
+}
+
+/* ================= v2: intro, objetos, capas y efectos ================= */
+/* Intro de tinta (una vez por sesión; la clase la pone un script en <head>) */
+.intro{display:none}
+.con-intro .intro{display:block;position:fixed;inset:0;z-index:90;background:var(--paper);overflow:hidden}
+.con-intro body{overflow:hidden}
+.intro svg{position:absolute;left:50%;top:50%;overflow:visible}
+.i-drop{width:56px;margin:-34px 0 0 -28px;will-change:transform}
+.i-blot{width:240px;margin:-120px 0 0 -120px;transform:scale(0)}
+.i-seal{width:min(34vw,180px);margin:calc(min(34vw,180px) / -2) 0 0 calc(min(34vw,180px) / -2);opacity:0;will-change:transform}
+.skip-intro{position:absolute;right:16px;bottom:16px;z-index:2;min-height:44px;padding:8px 18px;font:700 1rem var(--font-body);color:var(--paper);background:transparent;border:3px solid var(--paper);border-radius:var(--radius-pill);cursor:pointer;mix-blend-mode:difference}
+.con-intro .hanko{opacity:0}
+
+/* Objetos de tinta que se dispersan (como la pila de Top Pharma) */
+.objs{position:absolute;inset:0;pointer-events:none;z-index:3}
+.obj{position:absolute;left:0;top:0;will-change:transform}
+.obj svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(3px 4px 0 rgba(20,20,20,.22))}
+.obj.lejos{opacity:.9}
+.obj-d,.obj-in{will-change:transform}
+.obj-in{animation:bob var(--bd,4s) ease-in-out var(--bdl,0s) infinite alternate;animation-play-state:paused}
+.objs.float .obj-in{animation-play-state:running}
+@keyframes bob{from{transform:translateY(-6px) rotate(-4deg)}to{transform:translateY(6px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.obj-in{animation:none}}
+.obj.cerca{z-index:2}
+
+/* Cerdas de pincel generadas en JS */
+.bristles path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+
+/* Pétalos y gotas a la deriva (detrás de las tarjetas) */
+.drift{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.drift i{position:absolute;display:block;will-change:transform}
+.drift svg{width:100%;height:auto}
+
+/* Cursor de tinta (sólo puntero fino) */
+.ink-cursor{display:none}
+@media (pointer:fine){.ink-cursor{display:block;position:fixed;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:85;opacity:.85;will-change:transform}}
+
+/* Encabezados divididos en letras */
+.head h2 .ch{display:inline-block}
+
+/* Experiencia: gota que traza la línea */
+.tl-drop{position:absolute;left:calc(clamp(18px,3vw,34px) - 2px);top:-10px;width:28px;z-index:2;will-change:transform}
+
+/* Proyectos con inclinación 3D */
+.grid{perspective:1400px}
+.proj{transform-style:preserve-3d}
+
+/* Sellos arrastrables */
+.seal-card .stamp{cursor:grab;touch-action:none;user-select:none;z-index:2}
+.seal-card .stamp:active{cursor:grabbing}
+.drag-hint{font-size:.9rem;color:var(--ink-2);margin:-3vh 0 5vh}
+
+/* Flujo: riel horizontal fijado (escritorio) */
+.pinwrap{position:relative}
+.rail{position:relative;padding:0 clamp(16px,4vw,32px);max-width:var(--max-w);margin:0 auto}
+.rail-line{display:none}
+.flow.h .pinwrap{height:calc(100vh + var(--travel,0px))}
+.flow.h .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.flow.h .rail{display:flex;gap:7vw;align-items:flex-start;width:max-content;max-width:none;margin:0;padding:60px 10vw 0;will-change:transform}
+.flow.h .rail-line{display:block;position:absolute;left:10vw;top:86px;height:40px;width:calc(100% - 20vw);z-index:-1}
+.flow.h .rail{isolation:isolate}
+.flow.h .step{width:min(460px,34vw);flex:none;grid-template-columns:minmax(0,1fr);margin:0}
+.flow.h .step .n{text-align:left;width:max-content;background:var(--paper);padding-right:14px}
+.flow.h .step .under{width:100%}
+
+/* Contacto: chispas del sello */
+.contact .wrap{position:relative}
+.splash{position:relative;height:0;width:0;margin:0 auto}
+.splash i{position:absolute;left:-6px;top:114px;width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:0}
+.splash i:nth-child(3n){background:var(--red)}
+.sig{display:inline-block}
+
+@media (prefers-reduced-motion:reduce){.drift,.ink-cursor{display:none}}
+
+/* ================= v3: referencias (Apple, Linear, Stripe, Awwwards, sitios japoneses) ================= */
+/* Stripe → fondo vivo: tinta difundiéndose en agua (WebGL, baja resolución) */
+.inkfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+.bigk{position:absolute;right:-4vw;top:-6vh;font:400 clamp(16rem,62vh,40rem)/1 var(--font-display);color:var(--ink);opacity:.045;z-index:0;pointer-events:none;will-change:transform;user-select:none}
+.stage > svg,.objs,.title,.hanko,.hint{z-index:1}
+.objs{z-index:3}.title{z-index:5}.hanko,.hint{z-index:6}
+
+/* Apple → manifiesto fijado que se entinta palabra por palabra */
+.manifesto{height:230vh;position:relative}
+.m-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:0 clamp(16px,6vw,80px)}
+.m-text{font:400 clamp(1.9rem,4.6vw,4rem)/1.25 var(--font-body);font-weight:700;max-width:22ch;text-wrap:balance}
+.m-text em{font-style:normal;color:var(--red)}
+.m-text .w{display:inline-block;opacity:.12;will-change:opacity}
+
+/* Linear → foco de aguada que sigue al puntero + cometa de tinta en el borde */
+.proj{--mx:50%;--my:50%;overflow:visible}
+.proj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(20,20,20,.08),transparent 60%)}
+.proj:hover::after{opacity:1}
+.comet{position:absolute;inset:-14px;pointer-events:none;z-index:3}
+
+/* Awwwards → barra de progreso de pincel, botones magnéticos, sección en "noche de tinta" */
+.progress{position:absolute;left:0;bottom:-3px;height:4px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);border-radius:2px}
+.flow{background:#141414;color:var(--paper);margin-block:60px}
+.flow .bristles path{stroke:var(--paper)}
+.flow .step .n{background:#141414}
+.flow .head p,.flow .step p{color:#d9d2c3}
+.flow .head .k{color:#2a2a2a}
+.flow .chips li{box-shadow:3px 3px 0 var(--red)}
+.flow code{color:var(--paper)}
+.edge{position:absolute;left:0;width:100%;height:60px;display:block;pointer-events:none}
+.edge.top{top:-59px}
+.edge.bot{bottom:-99px;height:100px}
+.drip{transform-box:fill-box;transform-origin:50% 0}
+
+/* Sitios japoneses → etiqueta vertical de la sección actual */
+.vlabel{position:fixed;right:12px;top:50%;z-index:30;transform:translateY(-50%);writing-mode:vertical-rl;display:flex;gap:10px;align-items:center;pointer-events:none;font-weight:700;letter-spacing:.25em;font-size:.8rem;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:12px 6px;box-shadow:3px 3px 0 var(--ink)}
+.vlabel .vk{font:400 1.6rem/1 var(--font-display);color:var(--red);letter-spacing:0}
+
+@media (max-width:900px){.vlabel{display:none}.bigk{font-size:46vh;right:-12vw}}
+@media (prefers-reduced-motion:reduce){.m-text .w{opacity:1}.manifesto{height:auto}.m-pin{position:static;height:auto;padding:12vh 6vw}.inkfx{display:none}}
+
+/* ================= v5: impacto visual ================= */
+/* Botón de modo noche (sello redondo) */
+.theme{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);
+  font:400 1.25rem/1 var(--font-display);cursor:pointer;box-shadow:var(--shadow-hard-sm);transition:background .3s,color .3s}
+.theme:hover{background:var(--paper-2)}
+html.dark .theme{background:var(--red);color:#F6F2E8;border-color:var(--red)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+
+/* Transición de tinta entre secciones */
+.wipe{position:fixed;inset:0;z-index:95;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  visibility:hidden;pointer-events:none;clip-path:circle(0)}
+.wipe.on{visibility:visible;pointer-events:auto}
+.w-seal{width:min(30vmin,180px);aspect-ratio:1;display:grid;place-items:center;background:var(--red);border-radius:14px;color:#F6F2E8;
+  outline:4px solid #F6F2E8;outline-offset:-16px;font:400 min(18vmin,112px)/1 var(--font-display);opacity:0;will-change:transform}
+.w-t{color:var(--paper);font:400 clamp(1.8rem,4.5vw,3rem)/1 var(--font-name);opacity:0}
+
+/* Salpicaduras al hacer clic */
+.salp{position:fixed;left:0;top:0;z-index:86;pointer-events:none}
+.salp i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--ink);will-change:transform,opacity}
+.salp i.c{left:-14px;top:-14px;width:28px;height:28px;background:none;border:3px solid var(--ink)}
+.salp i.r{background:var(--red)}
+
+/* Sesgo por velocidad */
+.head,.band{transform-origin:50% 50%;will-change:transform}
+
+/* ---------- Modo noche: tinta clara sobre papel nocturno ---------- */
+html.dark{--paper:#1A1814;--paper-2:#25221D;--ink:#EFE7D6;--ink-2:#B9B09E;--wash-1:#2E2A24;--wash-2:#48423A;--white:#211E19;color-scheme:dark}
+html.dark [fill="#141414"]{fill:var(--ink)}
+html.dark [stroke="#141414"]{stroke:var(--ink)}
+html.dark .dot [fill="#F6F2E8"]{fill:var(--paper)}
+/* el paisaje del inicio se vuelve siluetas de noche y el ensō, una luna */
+html.dark .stage [fill="#141414"]{fill:#0A0908}
+html.dark .stage svg:not(.hanko) [fill="#F6F2E8"]{fill:#2E2A24}
+html.dark .stage [fill="#DCD7CB"]{fill:#2A2621}
+html.dark .stage [fill="#A8A397"]{fill:#3A352E}
+html.dark .enso .bristles path,html.dark .enso path{stroke:#F3E3B5}
+/* los objetos conservan sus colores y ganan un contorno de luz */
+html.dark .obj [fill="#141414"]{fill:#141414}
+html.dark .obj [stroke="#141414"]{stroke:#141414}
+html.dark .obj svg{filter:drop-shadow(0 0 1.5px rgba(239,231,214,.7)) drop-shadow(3px 4px 0 rgba(0,0,0,.55))}
+/* la sección del flujo queda aún más negra */
+html.dark .flow{background:#0B0A08;color:var(--ink)}
+html.dark .edge [fill="#141414"],html.dark .edge path,html.dark .edge circle{fill:#0B0A08}
+html.dark .flow .bristles path{stroke:var(--ink)}
+html.dark .flow .step .n{background:#0B0A08}
+html.dark .flow code{color:var(--ink)}
+html.dark .flow .head .k{color:#1d1b17}
+html.dark .btn.red,html.dark .nav .seal{color:#F6F2E8}
+html.dark .band{border-color:var(--ink)}

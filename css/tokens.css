@@ -1,0 +1,44 @@
+/* Sistema de diseño · "Tinta y sello"
+   Sumi-e caricaturesco: papel, tinta negra y un único acento rojo de sello (hanko).
+   Justificación en ../DESIGN.md */
+:root{
+  /* Color */
+  --paper:#F6F2E8;      /* fondo: papel de arroz */
+  --paper-2:#EDE7D8;    /* superficies elevadas, bandas */
+  --ink:#141414;        /* texto, trazos, siluetas */
+  --ink-2:#5B5B5B;      /* texto secundario (contraste AA sobre --paper) */
+  --wash-1:#DCD7CB;     /* aguada clara (montañas lejanas) */
+  --wash-2:#A8A397;     /* aguada media */
+  --red:#C8102E;        /* acento único: sellos, énfasis, foco */
+  --white:#FFFFFF;      /* fondo de chips/código */
+
+  /* Tipografía */
+  --font-name:"Kaushan Script",cursive;                 /* nombre (hero, firma, contacto) */
+  --font-display:"Yuji Syuku","Shippori Mincho",serif;  /* títulos de sección y numerales kanji */
+  --font-body:"Shippori Mincho",Georgia,serif;          /* texto */
+  --font-code:ui-monospace,Consolas,monospace;          /* nombres de agents/skills */
+  --fs-hero:clamp(3rem,9vw,7rem);
+  --fs-h2:clamp(2.2rem,5.5vw,4rem);
+  --fs-h3:1.6rem;
+  --fs-body:1.08rem;
+  --fs-small:.85rem;
+  --lh-body:1.7;
+
+  /* Espaciado (escala de 8px) */
+  --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:80px;
+  --section-y:10vh;
+  --max-w:1100px;
+
+  /* Trazo y sombra caricaturesca */
+  --stroke:4px;          /* bordes de chips, botones, tarjetas */
+  --brush-w:9px;         /* subrayados de pincel */
+  --radius:10px;
+  --radius-pill:999px;
+  --shadow-hard:5px 5px 0 var(--ink);
+  --shadow-hard-sm:3px 3px 0 var(--ink);
+
+  /* Movimiento */
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --scroll-sync:.5;      /* suavizado de onScroll({ sync }) */
+}
+@media (prefers-reduced-motion:reduce){ :root{ --scroll-sync:0 } }
