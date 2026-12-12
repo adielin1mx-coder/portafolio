@@ -34,16 +34,12 @@
 
   if (reduce || !A) return;
   const { animate, onScroll, stagger, createTimeline, splitText, utils } = A;
-  const vh = n => innerHeight * n / 100;
 
   /* ---------- Apple: manifiesto fijado que se entinta palabra por palabra ---------- */
   const words = splitText('.m-text', { words: { class: 'w' } }).words;
   const mt = createTimeline({ autoplay: onScroll({ target: '.manifesto', enter: 'top top', leave: 'bottom bottom', sync: .5 }), defaults: { ease: 'linear' } });
   words.forEach((w, i) => mt.add(w, { opacity: [.12, 1], duration: 120 }, i * (880 / words.length)));
   mt.add('.m-text', { scale: [.96, 1], duration: 1000 }, 0);
-
-  /* ---------- Kanji gigante del inicio: parallax lento ---------- */
-  animate('.bigk', { translateY: [0, vh(22)], rotate: [0, -8], ease: 'linear', autoplay: onScroll({ target: '#inicio', enter: 'top top', leave: 'bottom bottom', sync: .7 }) });
 
   /* ---------- Stripe: tinta difundiéndose en agua (WebGL, ½ o ⅓ de resolución, ~30 fps) ---------- */
   const cv = $('.inkfx'), gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });

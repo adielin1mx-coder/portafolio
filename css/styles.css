@@ -30,11 +30,11 @@ a{color:inherit}
 .btn svg{width:18px;height:18px}
 
 /* ---------- Hero (escena fijada mientras se pinta) ---------- */
-.hero{height:250vh;position:relative}
+.hero{height:320vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .stage > svg{position:absolute;overflow:visible}
 .mt{left:0;bottom:0;width:100%;height:auto;will-change:transform}
-.enso{will-change:transform;width:min(56vh,44vw);right:6vw;top:50%;margin-top:calc(min(56vh,44vw) / -2)}
+.enso,.kanji{will-change:transform;width:min(56vh,44vw);right:6vw;top:50%;margin-top:calc(min(56vh,44vw) / -2)}
 .bamboo{left:1vw;bottom:0;height:92vh;width:auto;transform-origin:50% 100%;will-change:transform}
 .birds{left:34vw;top:14vh;width:min(18vw,200px);will-change:transform}
 .title{position:absolute;left:clamp(80px,15vw,230px);top:19vh;max-width:min(640px,82vw);z-index:5}
@@ -42,6 +42,31 @@ a{color:inherit}
 h1{font:400 clamp(2.8rem,7.5vw,6.2rem)/1.02 var(--font-name);margin:.15em 0 .25em}
 .role{font-size:clamp(1.05rem,1.8vw,1.25rem);border-left:6px solid var(--red);padding-left:14px;max-width:560px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+/* Tres sellos con las áreas de trabajo */
+.areas{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}
+.areas li{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.95rem}
+.a-seal{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--red);color:#F6F2E8;border-radius:7px;font:400 1.35rem/1 var(--font-display);
+  outline:2px solid #F6F2E8;outline-offset:-6px;box-shadow:var(--shadow-hard-sm);transform:rotate(-4deg)}
+/* Kanji 道 pintado dentro del ensō */
+.kanji{pointer-events:none}
+/* Rama de ciruelo que cuelga sobre el ensō */
+.plum-h{right:0;top:56px;width:min(22vw,240px);z-index:1}
+.h-blossom{transform-box:fill-box;transform-origin:center}
+/* Manchas de tinta que florecen en el papel */
+.blooms{position:absolute;inset:0;z-index:0;pointer-events:none}
+.bl{position:absolute;aspect-ratio:1.2;border-radius:52% 48% 61% 39% / 44% 58% 42% 56%;background:var(--ink);opacity:.1;box-shadow:0 0 40px 16px var(--ink);will-change:transform,opacity}
+.b1{left:6vw;top:56vh;width:20vw}
+.b2{left:44vw;top:6vh;width:12vw;border-radius:61% 39% 48% 52% / 56% 42% 58% 44%}
+.b3{left:60vw;top:64vh;width:16vw;border-radius:42% 58% 39% 61% / 50% 44% 56% 50%}
+.b4{left:30vw;top:74vh;width:9vw}
+/* Niebla entre las capas de montañas */
+.mist{position:absolute;z-index:1;height:14vh;pointer-events:none;will-change:transform}
+.mist i{display:block;width:100%;height:100%;background:radial-gradient(ellipse closest-side,var(--paper),color-mix(in srgb,var(--paper) 55%,transparent) 55%,transparent);animation:mist 16s ease-in-out infinite alternate}
+.m1{left:-10vw;bottom:28vh;width:80vw}
+.m2{left:35vw;bottom:15vh;width:75vw}
+.m2 i{animation-duration:20s;animation-direction:alternate-reverse}
+.m3{left:-15vw;bottom:2vh;width:70vw;height:10vh;opacity:.3}
+@keyframes mist{from{transform:translateX(-4vw)}to{transform:translateX(4vw)}}
 .hanko{will-change:transform;position:absolute;z-index:6;left:calc(clamp(80px,15vw,230px) + min(560px,62vw));top:17vh;width:clamp(60px,7.5vw,92px)}
 .hint{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);z-index:6;font-weight:700;background:var(--paper);border:3px solid var(--ink);border-radius:var(--radius-pill);padding:6px 14px;box-shadow:var(--shadow-hard-sm)}
 .leaves path,.bird{transform-box:fill-box;transform-origin:center}
@@ -69,6 +94,7 @@ h3{font:700 var(--fs-h3)/1.25 var(--font-body)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fact{padding:16px 18px}
 .fact b{display:block;font:400 2rem/1.1 var(--font-display);color:var(--red)}
+.fact.wide{grid-column:1 / -1}
 .fact span{font-size:.92rem;color:var(--ink-2)}
 #sobre-mi .head .k{display:none}
 .plum{position:absolute;right:0;top:-2vh;width:min(36vw,380px);z-index:-1;overflow:visible}
@@ -142,11 +168,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .plum{opacity:.35}
 }
 @media (max-width:700px){
-  .hero{height:200vh}
+  .hero{height:240vh}
+  .enso,.kanji{width:70vw;right:-14vw;top:auto;bottom:16vh;margin-top:0}
+  .plum-h{display:none}
+  .areas{gap:8px 14px;margin-top:14px}
+  .areas li{font-size:.85rem}
+  .a-seal{width:34px;height:34px;font-size:1.15rem}
+  .bl{opacity:.08}
   .title{left:20px;right:20px;top:15vh;max-width:none}
   .hanko{left:auto;right:18px;top:10vh}
   .bamboo{opacity:.25}
-  .enso{width:70vw;right:-14vw;top:auto;bottom:16vh;margin-top:0;opacity:.85}
+  .enso{opacity:.85}
   .mt{height:34vh;width:100%}
   .head .k{font-size:3.4rem}
   .plum{width:60vw;opacity:.25}
@@ -162,7 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .btn{transition:none}
 }
 
-/* ================= v2: intro, objetos, capas y efectos ================= */
+/* ================= v2: intro, capas y efectos ================= */
 /* Intro de tinta (una vez por sesión; la clase la pone un script en <head>) */
 .intro{display:none}
 .con-intro .intro{display:block;position:fixed;inset:0;z-index:90;background:var(--paper);overflow:hidden}
@@ -174,17 +206,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .skip-intro{position:absolute;right:16px;bottom:16px;z-index:2;min-height:44px;padding:8px 18px;font:700 1rem var(--font-body);color:var(--paper);background:transparent;border:3px solid var(--paper);border-radius:var(--radius-pill);cursor:pointer;mix-blend-mode:difference}
 .con-intro .hanko{opacity:0}
 
-/* Objetos de tinta que se dispersan (como la pila de Top Pharma) */
-.objs{position:absolute;inset:0;pointer-events:none;z-index:3}
-.obj{position:absolute;left:0;top:0;will-change:transform}
-.obj svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(3px 4px 0 rgba(20,20,20,.22))}
-.obj.lejos{opacity:.9}
-.obj-d,.obj-in{will-change:transform}
-.obj-in{animation:bob var(--bd,4s) ease-in-out var(--bdl,0s) infinite alternate;animation-play-state:paused}
-.objs.float .obj-in{animation-play-state:running}
-@keyframes bob{from{transform:translateY(-6px) rotate(-4deg)}to{transform:translateY(6px) rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.obj-in{animation:none}}
-.obj.cerca{z-index:2}
 
 /* Cerdas de pincel generadas en JS */
 .bristles path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
@@ -223,7 +244,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .flow.h .rail-line{display:block;position:absolute;left:10vw;top:86px;height:40px;width:calc(100% - 20vw);z-index:-1}
 .flow.h .rail{isolation:isolate}
 .flow.h .step{width:min(460px,34vw);flex:none;grid-template-columns:minmax(0,1fr);margin:0}
-.flow.h .step .n{text-align:left;width:max-content;background:var(--paper);padding-right:14px}
+.flow.h .step .n{text-align:left;width:max-content;background:#141414;padding-right:14px}
 .flow.h .step .under{width:100%}
 
 /* Contacto: chispas del sello */
@@ -233,14 +254,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .splash i:nth-child(3n){background:var(--red)}
 .sig{display:inline-block}
 
-@media (prefers-reduced-motion:reduce){.drift,.ink-cursor{display:none}}
+@media (prefers-reduced-motion:reduce){.drift,.ink-cursor{display:none}.mist i{animation:none}}
 
 /* ================= v3: referencias (Apple, Linear, Stripe, Awwwards, sitios japoneses) ================= */
 /* Stripe → fondo vivo: tinta difundiéndose en agua (WebGL, baja resolución) */
 .inkfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
-.bigk{position:absolute;right:-4vw;top:-6vh;font:400 clamp(16rem,62vh,40rem)/1 var(--font-display);color:var(--ink);opacity:.045;z-index:0;pointer-events:none;will-change:transform;user-select:none}
-.stage > svg,.objs,.title,.hanko,.hint{z-index:1}
-.objs{z-index:3}.title{z-index:5}.hanko,.hint{z-index:6}
+.stage > svg,.title,.hanko,.hint{z-index:1}
+.title{z-index:5}.hanko,.hint{z-index:6}
 
 /* Apple → manifiesto fijado que se entinta palabra por palabra */
 .manifesto{height:230vh;position:relative}
@@ -263,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .flow .step .n{background:#141414}
 .flow .head p,.flow .step p{color:#d9d2c3}
 .flow .head .k{color:#2a2a2a}
-.flow .chips li{box-shadow:3px 3px 0 var(--red)}
+.flow .chips li{background:transparent;color:#F6F2E8;border-color:#F6F2E8;box-shadow:3px 3px 0 var(--red)}
 .flow code{color:var(--paper)}
 .edge{position:absolute;left:0;width:100%;height:60px;display:block;pointer-events:none}
 .edge.top{top:-59px}
@@ -274,7 +294,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .vlabel{position:fixed;right:12px;top:50%;z-index:30;transform:translateY(-50%);writing-mode:vertical-rl;display:flex;gap:10px;align-items:center;pointer-events:none;font-weight:700;letter-spacing:.25em;font-size:.8rem;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:12px 6px;box-shadow:3px 3px 0 var(--ink)}
 .vlabel .vk{font:400 1.6rem/1 var(--font-display);color:var(--red);letter-spacing:0}
 
-@media (max-width:900px){.vlabel{display:none}.bigk{font-size:46vh;right:-12vw}}
+@media (max-width:900px){.vlabel{display:none}}
 @media (prefers-reduced-motion:reduce){.m-text .w{opacity:1}.manifesto{height:auto}.m-pin{position:static;height:auto;padding:12vh 6vw}.inkfx{display:none}}
 
 /* ================= v5: impacto visual ================= */
@@ -314,10 +334,6 @@ html.dark .stage svg:not(.hanko) [fill="#F6F2E8"]{fill:#2E2A24}
 html.dark .stage [fill="#DCD7CB"]{fill:#2A2621}
 html.dark .stage [fill="#A8A397"]{fill:#3A352E}
 html.dark .enso .bristles path,html.dark .enso path{stroke:#F3E3B5}
-/* los objetos conservan sus colores y ganan un contorno de luz */
-html.dark .obj [fill="#141414"]{fill:#141414}
-html.dark .obj [stroke="#141414"]{stroke:#141414}
-html.dark .obj svg{filter:drop-shadow(0 0 1.5px rgba(239,231,214,.7)) drop-shadow(3px 4px 0 rgba(0,0,0,.55))}
 /* la sección del flujo queda aún más negra */
 html.dark .flow{background:#0B0A08;color:var(--ink)}
 html.dark .edge [fill="#141414"],html.dark .edge path,html.dark .edge circle{fill:#0B0A08}

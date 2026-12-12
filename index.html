@@ -56,10 +56,22 @@
 <header class="hero" id="inicio">
   <div class="stage">
     <canvas class="inkfx" aria-hidden="true"></canvas>
-    <span class="bigk" aria-hidden="true">道</span>
+    <div class="blooms" aria-hidden="true"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><i class="bl b4"></i></div>
     <svg class="mt mt3" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300 L160 170 L260 230 L420 110 L560 240 L700 150 L860 260 L1020 120 L1180 230 L1300 160 L1440 240 L1440 560 L0 560Z" fill="#DCD7CB"/></svg>
+    <div class="mist m1" aria-hidden="true"><i></i></div>
     <svg class="mt mt2" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 340 L200 230 L330 290 L520 190 L700 300 L880 210 L1060 310 L1250 220 L1440 300 L1440 560 L0 560Z" fill="#A8A397" filter="url(#rough)"/></svg>
+    <div class="mist m2" aria-hidden="true"><i></i></div>
     <svg class="mt mt1" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 390 L240 300 L420 360 L640 280 L860 370 L1100 300 L1300 360 L1440 330 L1440 600 L0 600Z" fill="#141414" filter="url(#rough)"/></svg>
+    <div class="mist m3" aria-hidden="true"><i></i></div>
+    <svg class="plum-h" viewBox="0 0 400 420" aria-hidden="true">
+      <path class="brush draw" data-n="4" d="M400 10 C 340 40 300 70 260 120 C 225 165 180 185 130 215 C 100 233 80 260 66 300" stroke-width="14"/>
+      <path class="brush draw" data-n="3" d="M260 120 C 290 150 305 180 330 196" stroke-width="8"/>
+      <path class="brush draw" data-n="3" d="M180 186 C 172 150 180 122 162 88" stroke-width="6"/>
+      <g fill="#C8102E">
+        <circle class="h-blossom" cx="330" cy="196" r="12"/><circle class="h-blossom" cx="162" cy="88" r="11"/><circle class="h-blossom" cx="300" cy="76" r="10"/>
+        <circle class="h-blossom" cx="215" cy="168" r="8"/><circle class="h-blossom" cx="66" cy="300" r="11"/><circle class="h-blossom" cx="112" cy="226" r="8"/>
+      </g>
+    </svg>
     <svg class="bamboo" viewBox="0 0 160 800" aria-hidden="true">
       <g fill="#141414">
         <rect x="40" y="80" width="22" height="720" rx="6"/><rect x="100" y="220" width="16" height="580" rx="5"/>
@@ -74,17 +86,35 @@
     <svg class="enso" viewBox="0 0 400 400" aria-hidden="true">
       <path class="brush draw" data-n="7" d="M210 60 C 320 62 360 170 338 246 C 312 334 210 360 140 330 C 66 298 44 210 70 150 C 92 100 140 72 186 68" stroke-width="34"/>
     </svg>
+    <svg class="kanji" viewBox="0 0 400 400" aria-hidden="true">
+      <path class="brush draw" data-n="4" d="M147 151 L160 164" stroke-width="13"/>
+      <path class="brush draw" data-n="4" d="M198 139 L206 154" stroke-width="13"/>
+      <path class="brush draw" data-n="4" d="M244 138 L236 154" stroke-width="13"/>
+      <path class="brush draw" data-n="4" d="M181 162 C 210 159 240 159 263 161" stroke-width="13"/>
+      <path class="brush draw" data-n="4" d="M223 162 L213 179" stroke-width="13"/>
+      <path class="brush draw" data-n="4" d="M196 181 L196 244" stroke-width="13"/>
+      <path class="brush draw" data-n="4" d="M196 181 L252 181 L252 244" stroke-width="13"/>
+      <path class="brush draw" data-n="4" d="M196 202 L252 202" stroke-width="12"/>
+      <path class="brush draw" data-n="4" d="M196 223 L252 223" stroke-width="12"/>
+      <path class="brush draw" data-n="4" d="M196 244 L252 244" stroke-width="12"/>
+      <path class="brush draw" data-n="4" d="M135 191 L162 191 L150 235" stroke-width="13"/>
+      <path class="brush draw" data-n="5" d="M150 235 C 164 261 194 269 278 267" stroke-width="16"/>
+    </svg>
     <svg class="birds" viewBox="0 0 200 100" aria-hidden="true">
       <path class="brush bird" d="M10 50 Q30 30 50 50 Q70 30 90 50" stroke-width="6"/>
       <path class="brush bird" d="M110 30 Q124 16 138 30 Q152 16 166 30" stroke-width="5"/>
       <path class="brush bird" d="M80 80 Q90 70 100 80 Q110 70 120 80" stroke-width="4"/>
     </svg>
-    <div class="objs" aria-hidden="true"></div>
 
     <div class="title">
       <p class="kicker">Tulancingo, Hidalgo · Portafolio</p>
       <h1>Ian Adiel<br>Ortiz Vargas</h1>
       <p class="role">Estudiante de Ingeniería en Automatización Industrial y desarrollador de software. Construyo sistemas empresariales, sitios web y automatización con visión artificial.</p>
+      <ul class="areas" aria-label="Áreas">
+        <li><span class="a-seal" aria-hidden="true">機</span>Automatización</li>
+        <li><span class="a-seal" aria-hidden="true">碼</span>Software</li>
+        <li><span class="a-seal" aria-hidden="true">規</span>Normas ISO</li>
+      </ul>
       <div class="cta">
         <a class="btn red" href="#proyectos">Ver proyectos</a>
         <a class="btn" href="assets/Ortiz_Vargas_Ian_Adiel_CV.pdf" download>Descargar CV</a>
@@ -127,9 +157,8 @@
         </div>
         <div class="facts">
           <div class="card fact"><b>8.º</b><span>semestre en la UAEH</span></div>
-          <div class="card fact"><b data-n="8.19" data-d="2">8.19</b><span>promedio general</span></div>
           <div class="card fact"><b>C1</b><span>nivel de inglés</span></div>
-          <div class="card fact"><b data-n="1" data-d="0">1</b><span>ERP construido de punta a punta</span></div>
+          <div class="card fact wide"><b data-n="1" data-d="0">1</b><span>ERP construido de punta a punta</span></div>
         </div>
       </div>
     </div>
@@ -303,7 +332,7 @@
         <div class="card"><span class="job"><span class="when">2023 – actual</span></span>
           <h3 style="margin-top:10px">Universidad Autónoma del Estado de Hidalgo</h3>
           <p class="sub" style="font-weight:700;color:var(--ink-2)">Ingeniería en Automatización Industrial</p>
-          <div class="score"><span><b>8.º</b>semestre</span><span><b>8.19</b>promedio</span></div>
+          <div class="score"><span><b>8.º</b>semestre</span></div>
           <p class="subjects"><b>Asignaturas relevantes:</b> Teoría de Control Clásico · Instrumentación Industrial I y II · PLC: Diagrama Escalera, Bloques de Funciones y Texto Estructurado · Fundamentos de Redes Industriales · Sistemas de Control Neumático e Hidráulico · Interfaz Humano-Máquina · Control Estadístico de Procesos · Formulación y Evaluación de Proyectos · Organización y Seguridad Industrial</p>
         </div>
         <div class="side">

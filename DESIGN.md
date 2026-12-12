@@ -1,6 +1,6 @@
 # DESIGN.md · Tinta y sello
 
-Dirección elegida (11-12-2026) de entre tres variantes; referencia viva: `previews/c-tinta-y-sello.html`.
+Dirección elegida (11-12-2026) de entre tres variantes; referencia viva: `index.html` (las vistas previas de las variantes se borraron el 12-12-2026).
 
 ## Concepto
 Pintura sumi-e con trazo caricaturesco, sin personajes. El papel es el lienzo, la tinta construye todo y un único rojo de sello (*hanko*) marca lo importante. El scroll "pinta" la página: los trazos se dibujan, los sellos se estampan, el bambú crece.
@@ -43,14 +43,14 @@ Reglas: sólo `transform`, `opacity` y trazo SVG; en `<svg>` externos usar `tran
 
 ## v2 · Movimiento ampliado (inspirado en el landing de Top Pharma)
 - **Intro de tinta** (una vez por sesión, "Saltar intro" y Escape): gota → mancha que cubre la pantalla → sello 道 → la mancha se retira y el sello vuela a su sitio junto al nombre (FLIP).
-- **Pila de objetos de tinta** (pinceles, piedra de tinta, sellos, rollos, abanico, flores, gotas) que se dispersa con el scroll en 3 planos: cerca, medio y lejos (desenfocado, más lento).
-- **Imán de scroll** en el inicio: al soltar, va al principio o al final de la escena.
+- ~~Pila de objetos de tinta e imán de scroll~~: retirados el 12-12-2026 (iban demasiado rápido y no daban tiempo de ver la escena). La escena del inicio se recorre al ritmo del usuario (320vh; 240vh en teléfono) y, en su lugar, cada elemento entra en su propio tramo: 道 pintado trazo a trazo dentro del ensō, manchas de tinta que florecen, niebla entre las montañas, rama de ciruelo con flores (solo escritorio) y tres sellos de áreas (機 碼 規) que se estampan bajo el nombre.
+- El promedio se quitó del portafolio (12-12-2026): solo va en el CV. "1 ERP" usa contador y ocupa todo el ancho de la rejilla.
 - Nombre y títulos **letra por letra** (`splitText`), contadores, gota que traza la línea de experiencia, tarjetas con **inclinación 3D** al puntero, **sellos arrastrables**, **flujo en riel horizontal** fijado (escritorio), pétalos a la deriva, cursor de tinta y salpicadura final.
 
 ## Rendimiento (móvil)
 - Nada con filtro SVG se redibuja por cuadro: las pinceladas usan **cerdas** (3–7 trazos finos desplazados) en vez de `feTurbulence`.
 - Cada pieza móvil es su propia capa (`will-change: transform`); las montañas son 3 `<svg>` separados.
-- Sin `backdrop-filter` en el menú; menos objetos y pétalos en teléfono.
+- Sin `backdrop-filter` en el menú; menos pétalos en teléfono.
 - Medido en celular simulado al recorrer el inicio: rasterizado GPU 132 ms → 50 ms.
 
 ## v3 · Técnicas de referencia, escritas desde cero
@@ -78,7 +78,7 @@ Rendimiento con v3 (celular simulado, scroll del inicio): rasterizado GPU 54 ms 
 |---|---|---|---|
 | Transición de tinta | clic en cualquier ancla `#` | mancha (polígono de 96 puntos, borde por suma de ondas) crece desde el clic → sello rojo con el kanji de la sección + nombre → salto instantáneo → la tinta se retrae al centro | 620 ms in, 700 ms out, `cubic-bezier(.7,0,.3,1)` |
 | Modo noche (月/日) | botón en la navegación; se guarda en `localStorage 'ian-tema'` | View Transition: la página nueva se revela con una mancha desde el botón | 1000 ms |
-| Paleta noche | `html.dark` | papel #1A1814, tinta #EFE7D6; paisaje en siluetas, ensō como luna; los objetos conservan color con contorno de luz; Flujo #0B0A08 | — |
+| Paleta noche | `html.dark` | papel #1A1814, tinta #EFE7D6; paisaje en siluetas, ensō como luna; Flujo #0B0A08 | — |
 | Salpicadura | `pointerdown` (solo escritorio) | anillo + 8 gotas (una roja) que salen en abanico | 620–820 ms `outCirc` |
 | Sesgo por velocidad | scroll | `.head` y `.band` `skewY` ±7° según la velocidad, con lerp | continuo, se detiene en reposo |
 Todo se desactiva con "reducir movimiento" (el modo noche sigue disponible sin animación).
